@@ -115,19 +115,19 @@ class PriorityQueue {
       throw new Error('PriorityQueue contains expects a callback');
     }
 
-    let found = false;
     const dequeued = [];
-    while (!this.isEmpty()) {
-      const popped = this.pop();
-      dequeued.push(popped);
-      if (cb(popped)) {
-        found = true;
-        break;
+    try {
+      while (!this.isEmpty()) {
+        const popped = this.pop();
+        dequeued.push(popped);
+        if (cb(popped)) {
+          return true;
+        }
       }
+      return false;
+    } finally {
+      dequeued.forEach((val) => this.push(val));
     }
-
-    dequeued.forEach((val) => this.push(val));
-    return found;
   }
 
   /**

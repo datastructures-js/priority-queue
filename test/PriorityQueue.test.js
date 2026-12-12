@@ -109,6 +109,15 @@ describe('PriorityQueue', () => {
   });
 
   describe('contains', () => {
+    it('keeps all elements when the predicate throws', () => {
+      const queue = PriorityQueue.fromArray([9, 2, 5], (a, b) => a - b);
+      const error = new Error('predicate error');
+      expect(() => queue.contains((value) => {
+        if (value === 5) throw error;
+        return false;
+      })).to.throw(error);
+      expect(queue.toArray()).to.deep.equal([2, 5, 9]);
+    });
     it('checks if the queue contains an element', () => {
       const maxQ = new PriorityQueue(charComparator);
       charValues.forEach((value) => maxQ.push(value));
