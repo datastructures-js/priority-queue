@@ -183,11 +183,12 @@ class PriorityQueue {
     let size = this.size();
     return {
       next: () => {
+        if (size === 0 || this.isEmpty()) {
+          size = 0;
+          return { value: undefined, done: true };
+        }
         size -= 1;
-        return {
-          value: this.pop(),
-          done: size === -1
-        };
+        return { value: this.pop(), done: false };
       }
     };
   }
