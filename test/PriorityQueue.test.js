@@ -164,6 +164,28 @@ describe('PriorityQueue', () => {
   });
 
   describe('iterator', () => {
+    it('stays exhausted without removing items added after iteration starts', () => {
+      const queue = PriorityQueue.fromArray([1], (a, b) => a - b);
+      const iterator = queue[Symbol.iterator]();
+
+      expect(iterator.next()).to.eql({ value: 1, done: false });
+      queue.enqueue(2);
+      expect(iterator.next().done).to.equal(true);
+      expect(queue.front()).to.equal(2);
+      expect(iterator.next().done).to.equal(true);
+    });
+
+    it('finishes early when other operations empty the queue', () => {
+      const queue = PriorityQueue.fromArray([1], (a, b) => a - b);
+      const iterator = queue[Symbol.iterator]();
+
+      queue.clear();
+      expect(iterator.next().done).to.equal(true);
+      queue.enqueue(2);
+      expect(iterator.next().done).to.equal(true);
+      expect(queue.front()).to.equal(2);
+    });
+
     it('allows iterating on queue elements', () => {
       const testArr = [20, 30, 40, 50, 80, 90];
       const qTest = PriorityQueue.fromArray(testArr.slice(), (a, b) => a - b);
