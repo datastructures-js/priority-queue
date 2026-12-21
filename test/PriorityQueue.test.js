@@ -118,6 +118,16 @@ describe('PriorityQueue', () => {
   });
 
   describe('remove', () => {
+    it('restores matching and non-matching elements if the callback throws', () => {
+      const queue = PriorityQueue.fromArray([4, 1, 3, 2], (a, b) => a - b);
+      const error = new Error('cannot evaluate item');
+      expect(() => queue.remove((n) => {
+        if (n === 3) throw error;
+        return n === 1;
+      })).to.throw(error);
+      expect(queue.toArray()).to.eql([1, 2, 3, 4]);
+    });
+
     it('remove elements that match a criteria', () => {
       const testArr = [20, 30, 40, 50, 80, 90];
       const qTest = PriorityQueue.fromArray(testArr.slice(), (a, b) => a - b);
