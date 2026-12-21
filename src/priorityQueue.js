@@ -93,7 +93,16 @@ class PriorityQueue {
     const dequeued = [];
     while (!this.isEmpty()) {
       const popped = this.pop();
-      if (cb(popped)) {
+      let matches;
+      try {
+        matches = cb(popped);
+      } catch (error) {
+        this.push(popped);
+        removed.forEach((val) => this.push(val));
+        dequeued.forEach((val) => this.push(val));
+        throw error;
+      }
+      if (matches) {
         removed.push(popped);
       } else {
         dequeued.push(popped);
