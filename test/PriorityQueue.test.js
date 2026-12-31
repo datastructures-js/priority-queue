@@ -109,6 +109,20 @@ describe('PriorityQueue', () => {
   });
 
   describe('contains', () => {
+    it('checks values without rearranging the heap', () => {
+      let comparisons = 0;
+      const q = new PriorityQueue((a, b) => {
+        comparisons++;
+        return a - b;
+      });
+      [7, 2, 9, 1, 5].forEach((value) => q.push(value));
+      comparisons = 0;
+
+      expect(q.contains((value) => value === 5)).to.equal(true);
+      expect(comparisons).to.equal(0);
+      expect([q.pop(), q.pop(), q.pop(), q.pop(), q.pop()]).to.eql([1, 2, 5, 7, 9]);
+    });
+
     it('checks if the queue contains an element', () => {
       const maxQ = new PriorityQueue(charComparator);
       charValues.forEach((value) => maxQ.push(value));
